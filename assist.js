@@ -1319,9 +1319,11 @@ function openThemeManager(themeSelect) {
                 : '';
             const row = $(`
                 <div class="ta-theme-item ${isCurrent ? 'ta-theme-current' : ''}">
-                    <input type="checkbox" class="ta-check">
+                    <label class="ta-theme-select" title="Select theme">
+                        <input type="checkbox" class="ta-check" aria-label="Select ${safeName}">
+                    </label>
                     <span class="ta-star ${isFav ? 'ta-star-active' : ''}" title="Toggle favorite"></span>
-                    <span class="ta-theme-name">${safeName}</span>
+                    <span class="ta-theme-name" title="${safeName}">${safeName}</span>
                     ${dateBadge}
                     <span class="ta-theme-link ${linkedToBot ? 'ta-theme-link-active' : ''} ${curBot ? '' : 'ta-disabled'}" title="${escapeHtml(linkTitle)}">
                         <i class="fa-solid ${linkedToBot ? 'fa-link' : 'fa-link'}"></i>
