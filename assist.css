@@ -84,7 +84,7 @@
 
 /* ============ INLINE BLOCK (collapsible) ============ */
 .ta-inline-block {
-    margin: 8px 0 10px;
+    margin: 4px 0;
     padding: 0;
     border-radius: var(--ta-radius-md);
     background: var(--ta-hover);
@@ -96,8 +96,8 @@
 .ta-inline-header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 6px;
+    padding: 6px 8px;
     cursor: pointer;
     user-select: none;
     font-weight: 600;
@@ -142,27 +142,31 @@
 }
 
 .ta-inline-body {
-    padding: 0 12px 12px;
+    padding: 0 8px 8px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
     max-height: 500px;
-    overflow: hidden;
+    overflow-y: auto;
     transition: all 0.25s ease;
 }
 
 .ta-inline-block.ta-collapsed .ta-inline-body {
+    overflow: hidden;
     max-height: 0;
     padding-top: 0;
     padding-bottom: 0;
     opacity: 0;
 }
 
-.ta-inline-buttons { display: flex; gap: 6px; padding-top: 4px; }
+.ta-inline-buttons { display: flex; gap: 4px; flex-wrap: wrap; }
 
 .ta-inline-buttons .ta-btn {
     flex: 1;
-    padding: 8px 8px !important;
+    margin: 0;
+    padding: 4px 6px !important;
+    min-height: 30px;
+    font-size: 0.88em;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -171,8 +175,7 @@
 }
 
 .ta-inline-buttons .ta-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background: var(--ta-hover);
 }
 
 .ta-inline-buttons .ta-btn i { color: var(--ta-accent); }
@@ -181,8 +184,8 @@
     font-size: 0.78em;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    opacity: 0.55;
-    margin: 4px 0;
+    opacity: 0.75;
+    margin: 0;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -191,14 +194,23 @@
 .ta-inline-favs-title i { color: var(--SmartThemeEmColor, var(--SmartThemeQuoteColor, var(--ta-accent))); }
 
 /* ============ PER-BOT THEMES ============ */
-.ta-perbot {
+#ta_block .ta-perbot {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 8px 10px;
-    border: 1px solid var(--ta-border);
-    border-radius: var(--ta-radius-sm);
-    background: rgba(255, 255, 255, 0.02);
+    gap: 4px;
+}
+
+#ta_block .ta-mode-btn {
+    padding: 4px 6px;
+    min-height: 28px;
+    gap: 4px;
+    border-radius: 6px;
+    box-shadow: none;
+    transform: none;
+}
+
+#ta_block .ta-perbot:not(.ta-perbot-on) .ta-perbot-row {
+    display: none;
 }
 
 /* Mode buttons (Global / Per-bot) — rounded pill tabs */
@@ -279,52 +291,57 @@
 }
 
 /* ============ FAVORITES ============ */
+.ta-inline-favs .ta-inline-favs-title { margin-bottom: 4px; }
+
 .ta-fav-list {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    max-height: 180px;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: 9em;
     overflow-y: auto;
-    padding: 2px;
 }
 
 .ta-fav-empty {
-    padding: 10px;
-    text-align: center;
-    opacity: 0.5;
+    padding: 2px 0;
+    opacity: 0.7;
     font-size: 0.85em;
     font-style: italic;
 }
 
 .ta-fav-item {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 10px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 0.88em;
     border-radius: var(--ta-radius-sm);
     cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.15s ease;
+    border: 1px solid var(--ta-border);
+    transition: background 0.15s ease;
 }
 
 .ta-fav-item:hover {
     background: var(--ta-hover);
-    border-color: var(--ta-border);
 }
 
 .ta-fav-name {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    padding: 4px 3px 4px 8px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    align-content: center;
 }
 
 .ta-fav-name:hover { color: var(--ta-accent); }
 
 .ta-fav-remove {
-    opacity: 0.35;
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    min-height: 26px;
+    opacity: 0.55;
     cursor: pointer;
-    padding: 4px 6px;
+    font-size: 0.85em;
     border-radius: 4px;
     transition: all 0.15s ease;
 }
@@ -487,6 +504,11 @@
     flex-shrink: 0;
     accent-color: var(--ta-accent);
     cursor: pointer;
+}
+
+@media (pointer: coarse) {
+    .ta-fav-remove { flex-basis: 34px; min-height: 34px; }
+    #ta_block .ta-mode-btn, .ta-inline-buttons .ta-btn { min-height: 34px; }
 }
 
 /* Keep the checkbox compact; its surrounding label provides the tap target. */
