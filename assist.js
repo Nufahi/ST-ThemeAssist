@@ -574,12 +574,11 @@ function getInlinePanelHtml() {
         <span class="ta-inline-last" title="Last applied theme">
             <span id="ta_last_applied">—</span>
         </span>
-        <i class="fa-solid fa-chevron-down ta-chevron"></i>
     </div>
     <div class="ta-inline-body">
         <div class="ta-inline-buttons">
             <div id="ta_theme_manager_btn" class="menu_button ta-btn" title="Open Theme Manager">
-                <i class="fa-solid fa-sliders"></i>
+                <i class="ta-icon ta-knobs" aria-hidden="true"></i>
             </div>
             <div id="ta_duplicates_btn" class="menu_button ta-btn" title="Smart Import (auto-replace existing)">
                 <i class="ta-icon ta-load" aria-hidden="true"></i>
@@ -1111,7 +1110,7 @@ function openThemeManager(themeSelect) {
         <div id="ta_popup_overlay">
             <div class="ta-popup">
                 <div class="ta-popup-header">
-                    <h3><i class="fa-solid fa-sliders"></i> Theme Manager</h3>
+                    <h3><i class="ta-icon ta-knobs" aria-hidden="true"></i> Theme Manager</h3>
                     <span class="ta-close-btn"><i class="fa-solid fa-xmark"></i></span>
                 </div>
                 <div class="ta-popup-body">
@@ -1151,7 +1150,6 @@ function openThemeManager(themeSelect) {
                     <div class="ta-folders-wrap" id="ta_folders_wrap">
                         <div class="ta-folders-header">
                             <span class="ta-folders-title" id="ta_folders_toggle" title="Collapse / expand folders">
-                                <i class="fa-solid fa-chevron-down ta-folders-chevron"></i>
                                 <i class="fa-solid fa-folder"></i>
                                 <span>Folders</span>
                             </span>

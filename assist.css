@@ -131,16 +131,6 @@
     white-space: nowrap;
 }
 
-.ta-chevron {
-    opacity: 0.5;
-    transition: transform 0.25s ease;
-    font-size: 0.85em;
-}
-
-.ta-inline-block:not(.ta-collapsed) .ta-chevron {
-    transform: rotate(180deg);
-}
-
 .ta-inline-body {
     padding: 0 8px 8px;
     display: flex;
@@ -565,12 +555,18 @@
 
 
 #ta_popup_overlay .ta-settings > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
     padding: 8px 12px;
     min-height: 36px;
     cursor: pointer;
     font-size: 0.9em;
     touch-action: manipulation;
 }
+
+#ta_popup_overlay .ta-settings > summary::-webkit-details-marker { display: none; }
 
 #ta_popup_overlay .ta-settings summary:focus-visible {
     outline: 2px solid var(--ta-accent);
@@ -714,6 +710,8 @@
 }
 
 .ta-palette { --ta-icon: url('./palette.svg'); }
+.ta-knobs { --ta-icon: url('./settings-knobs.svg'); }
+.ta-load { --ta-icon: url('./load.svg'); }
 
 .ta-wand {
     mask-mode: alpha;
@@ -725,8 +723,6 @@
 .ta-seastar, .ta-star::before { --ta-icon: url('./sea-star.svg'); }
 .ta-star::before { content: ''; }
 
-.ta-knobs { --ta-icon: url('./settings-knobs.svg'); }
-.ta-load { --ta-icon: url('./load.svg'); }
 .ta-star:hover { opacity: 0.8; transform: scale(1.15); }
 .ta-star-active { opacity: 1; color: var(--SmartThemeEmColor, var(--SmartThemeQuoteColor, var(--ta-accent))); }
 
