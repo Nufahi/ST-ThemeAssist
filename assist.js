@@ -569,7 +569,7 @@ function getInlinePanelHtml() {
     return `
 <div id="ta_block" class="ta-inline-block ta-collapsed">
     <div class="ta-inline-header" id="ta_toggle_btn" title="Click to expand">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <i class="ta-icon ta-palette" aria-hidden="true"></i>
         <span>ThemeAssist</span>
         <span class="ta-inline-last" title="Last applied theme">
             <span id="ta_last_applied">—</span>
@@ -587,7 +587,7 @@ function getInlinePanelHtml() {
         </div>
         <div class="ta-inline-favs">
             <div class="ta-inline-favs-title">
-                <i class="fa-solid fa-star"></i>
+                <i class="ta-icon ta-seastar" aria-hidden="true"></i>
                 <span>Favorites</span>
             </div>
             <div id="ta_favorites_list" class="ta-fav-list"></div>
@@ -931,16 +931,16 @@ function ensurePerBotBlock() {
     if ($body.length === 0) return;
     $body.append(`
         <div class="ta-inline-favs-title">
-            <i class="fa-solid fa-robot"></i>
+            <i class="ta-icon ta-robot" aria-hidden="true"></i>
             <span>Bot themes</span>
         </div>
         <div id="ta_perbot" class="ta-perbot">
             <div class="ta-perbot-modes">
                 <div class="ta-mode-btn ta-mode-global" id="ta_mode_global" title="Themes never change automatically">
-                    <i class="fa-solid fa-globe"></i><span>Global</span>
+                    <i class="ta-icon ta-world" aria-hidden="true"></i><span>Global</span>
                 </div>
                 <div class="ta-mode-btn ta-mode-perbot" id="ta_mode_perbot" title="Opening a bot's chat applies its linked theme">
-                    <i class="fa-solid fa-robot"></i><span>Per-bot</span>
+                    <i class="ta-icon ta-robot" aria-hidden="true"></i><span>Per-bot</span>
                 </div>
             </div>
             <div class="ta-perbot-row">
@@ -1139,7 +1139,7 @@ function openThemeManager(themeSelect) {
                             <details class="ta-skin-picker">
                                 <summary class="ta-skin-title" title="Adaptive follows your SillyTavern theme">
                                     <i class="fa-solid fa-chevron-right"></i>
-                                    <i class="fa-solid fa-palette"></i>
+                                    <i class="ta-icon ta-wand" aria-hidden="true"></i>
                                     <span>Manager skin</span>
                                     <span class="ta-skin-current" id="ta_skin_current"></span>
                                 </summary>
