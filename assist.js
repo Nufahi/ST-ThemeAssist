@@ -582,7 +582,7 @@ function getInlinePanelHtml() {
                 <i class="fa-solid fa-sliders"></i>
             </div>
             <div id="ta_duplicates_btn" class="menu_button ta-btn" title="Smart Import (auto-replace existing)">
-                <i class="fa-solid fa-file-import"></i>
+                <i class="ta-icon ta-load" aria-hidden="true"></i>
             </div>
         </div>
         <div class="ta-inline-favs">
@@ -1126,7 +1126,7 @@ function openThemeManager(themeSelect) {
                         </label>
                     </div>
                     <details class="ta-settings" id="ta_settings" ${settings.settingsCollapsed ? '' : 'open'}>
-                        <summary><i class="fa-solid fa-gear"></i> Settings</summary>
+                        <summary><i class="ta-icon ta-knobs" aria-hidden="true"></i> Settings</summary>
                         <div class="ta-settings-body">
                             <label class="ta-check-label">
                                 <input type="checkbox" id="ta_skip_confirm" ${settings.skipConfirm ? 'checked' : ''}>

@@ -725,6 +725,8 @@
 .ta-seastar, .ta-star::before { --ta-icon: url('./sea-star.svg'); }
 .ta-star::before { content: ''; }
 
+.ta-knobs { --ta-icon: url('./settings-knobs.svg'); }
+.ta-load { --ta-icon: url('./load.svg'); }
 .ta-star:hover { opacity: 0.8; transform: scale(1.15); }
 .ta-star-active { opacity: 1; color: var(--SmartThemeEmColor, var(--SmartThemeQuoteColor, var(--ta-accent))); }
 
