@@ -204,8 +204,8 @@ function getSettings() {
     if (typeof s.mgrSkin !== 'string' || !TA_SKIN_IDS.includes(s.mgrSkin)) {
         s.mgrSkin = 'adaptive';
     }
-    // Whether the "Manager skin" palette section is collapsed (default: yes).
-    if (typeof s.skinCollapsed !== 'boolean') s.skinCollapsed = true;
+    // Whether the manager Settings section is collapsed (default: yes).
+    if (typeof s.settingsCollapsed !== 'boolean') s.settingsCollapsed = true;
     if (!s.botThemes || typeof s.botThemes !== 'object' || Array.isArray(s.botThemes)) {
         s.botThemes = {};
     } else {
@@ -1124,37 +1124,30 @@ function openThemeManager(themeSelect) {
                             <input type="checkbox" id="ta_select_all">
                             <span>Select All</span>
                         </label>
-                        <label class="ta-check-label">
-                            <input type="checkbox" id="ta_skip_confirm" ${settings.skipConfirm ? 'checked' : ''}>
-                            <span>Skip confirmation</span>
-                        </label>
-                        <label class="ta-check-label" title="Automatically click Yes on @import CSS warnings">
-                            <input type="checkbox" id="ta_auto_import" ${settings.autoConfirmImport ? 'checked' : ''}>
-                            <span>Auto-accept @import</span>
-                        </label>
                     </div>
-                    <div class="ta-skin-bar" id="ta_skin_bar">
-                        <div class="ta-skin-title" id="ta_skin_toggle" title="Pick how the Theme Manager itself looks. 'Adaptive' follows your SillyTavern theme; the rest are always-readable.">
-                            <i class="fa-solid fa-chevron-down ta-skin-chevron"></i>
-                            <i class="fa-solid fa-palette"></i>
-                            <span>Manager skin</span>
-                            <span class="ta-skin-current" id="ta_skin_current"></span>
+                    <details class="ta-settings" id="ta_settings" ${settings.settingsCollapsed ? '' : 'open'}>
+                        <summary><i class="fa-solid fa-gear"></i> Settings</summary>
+                        <div class="ta-settings-body">
+                            <label class="ta-check-label">
+                                <input type="checkbox" id="ta_skip_confirm" ${settings.skipConfirm ? 'checked' : ''}>
+                                <span>Skip delete confirmation</span>
+                            </label>
+                            <label class="ta-check-label" title="Automatically click Yes on @import CSS warnings">
+                                <input type="checkbox" id="ta_auto_import" ${settings.autoConfirmImport ? 'checked' : ''}>
+                                <span>Auto-accept @import</span>
+                            </label>
+                            <details class="ta-skin-picker">
+                                <summary class="ta-skin-title" title="Adaptive follows your SillyTavern theme">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                    <i class="fa-solid fa-palette"></i>
+                                    <span>Manager skin</span>
+                                    <span class="ta-skin-current" id="ta_skin_current"></span>
+                                </summary>
+                                <div class="ta-skin-swatches" id="ta_skin_swatches"></div>
+                            </details>
                         </div>
-                        <div class="ta-skin-collapsible">
-                            <div class="ta-skin-swatches" id="ta_skin_swatches"></div>
-                        </div>
-                    </div>
-                    <div class="ta-perbot-bar" id="ta_mgr_perbot">
-                        <div class="ta-perbot-modes">
-                            <div class="ta-mode-btn" id="ta_mgr_mode_global" title="Themes never change automatically">
-                                <i class="fa-solid fa-globe"></i><span>Global</span>
-                            </div>
-                            <div class="ta-mode-btn" id="ta_mgr_mode_perbot" title="Opening a bot's chat applies its linked theme">
-                                <i class="fa-solid fa-robot"></i><span>Per-bot</span>
-                            </div>
-                        </div>
-                        <div class="ta-perbot-bar-info" id="ta_mgr_perbot_info"></div>
-                    </div>
+                    </details>
+                    <div class="ta-perbot-bar-info" id="ta_mgr_perbot_info" hidden></div>
                     <div class="ta-folders-wrap" id="ta_folders_wrap">
                         <div class="ta-folders-header">
                             <span class="ta-folders-title" id="ta_folders_toggle" title="Collapse / expand folders">
@@ -1705,13 +1698,12 @@ function openThemeManager(themeSelect) {
         renderList();
     });
 
-    /* ---------- Per-bot bar inside the manager ---------- */
+    /* ---------- Current character binding ---------- */
     function renderMgrPerBot() {
         const on = isPerBotMode();
-        overlay.find('#ta_mgr_mode_global').toggleClass('ta-mode-active', !on);
-        overlay.find('#ta_mgr_mode_perbot').toggleClass('ta-mode-active', on);
+        const $info = overlay.find('#ta_mgr_perbot_info').prop('hidden', !on);
+        if (!on) return;
         const bot = getCurrentBot();
-        const $info = overlay.find('#ta_mgr_perbot_info');
         if (!bot) {
             $info.html('<span class="ta-perbot-muted">No character selected — open a chat to link themes</span>');
             return;
@@ -1729,31 +1721,14 @@ function openThemeManager(themeSelect) {
             );
         }
     }
-    overlay.find('#ta_mgr_mode_global').on('click', () => {
-        settings.perBotMode = false; saveSettings();
-        renderMgrPerBot(); renderList(); renderPerBotPanel(themeSelect);
-        toastr.info('Mode: Global', DISPLAY_NAME);
-    });
-    overlay.find('#ta_mgr_mode_perbot').on('click', () => {
-        settings.perBotMode = true; saveSettings();
-        renderMgrPerBot(); renderList(); renderPerBotPanel(themeSelect);
-        toastr.info('Mode: Per-bot', DISPLAY_NAME);
-        applyBotThemeIfNeeded(themeSelect);
-    });
 
     /* ---------- Manager skin (palette) ---------- */
-    const $skinBar = overlay.find('#ta_skin_bar');
     const $skinSwatches = overlay.find('#ta_skin_swatches');
     const $skinCurrent = overlay.find('#ta_skin_current');
 
-    function applySkinCollapsed() {
-        $skinBar.toggleClass('ta-skin-collapsed', getSettings().skinCollapsed === true);
-    }
-    overlay.find('#ta_skin_toggle').on('click', () => {
-        const s = getSettings();
-        s.skinCollapsed = !s.skinCollapsed;
+    overlay.find('#ta_settings').on('toggle', function () {
+        settings.settingsCollapsed = !this.open;
         saveSettings();
-        applySkinCollapsed();
     });
 
     function renderSkinSwatches() {
@@ -1789,7 +1764,6 @@ function openThemeManager(themeSelect) {
         }
     }
     renderSkinSwatches();
-    applySkinCollapsed();
 
     renderMgrPerBot();
     renderFolders();

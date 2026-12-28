@@ -554,21 +554,45 @@
     font-size: 0.9em;
 }
 
-/* ============ MANAGER SKIN PICKER ============ */
-.ta-skin-bar {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 12px;
+/* ============ MANAGER SETTINGS ============ */
+#ta_popup_overlay .ta-settings {
     margin-bottom: 12px;
     border: 1px solid var(--ta-border);
     border-radius: var(--ta-radius-sm);
     background: rgba(255, 255, 255, 0.02);
 }
 
-.ta-skin-bar .ta-skin-collapsible { margin-top: 10px; }
 
-.ta-skin-bar.ta-skin-collapsed .ta-skin-collapsible { margin-top: 0; }
 
+#ta_popup_overlay .ta-settings > summary {
+    padding: 8px 12px;
+    min-height: 36px;
+    cursor: pointer;
+    font-size: 0.9em;
+    touch-action: manipulation;
+}
+
+#ta_popup_overlay .ta-settings summary:focus-visible {
+    outline: 2px solid var(--ta-accent);
+    outline-offset: 2px;
+}
+
+.ta-settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 12px 12px;
+}
+
+/* ============ MANAGER SKIN PICKER ============ */
+.ta-skin-picker > summary {
+    cursor: pointer;
+    list-style: none;
+    min-height: 28px;
+}
+
+.ta-skin-picker[open] .fa-chevron-right { transform: rotate(90deg); }
+.ta-skin-picker .ta-skin-swatches { margin-top: 6px; }
 .ta-skin-title {
     display: flex;
     align-items: center;
@@ -576,35 +600,15 @@
     font-size: 0.85em;
     font-weight: 600;
     opacity: 0.85;
-    cursor: pointer;
-    user-select: none;
 }
 
 .ta-skin-title i { color: var(--ta-accent); }
-
-.ta-skin-chevron { transition: transform 0.18s ease; }
 
 .ta-skin-current {
     margin-left: auto;
     font-weight: 500;
     opacity: 0.65;
     font-size: 0.95em;
-}
-
-/* Collapsible body — animated open/close */
-.ta-skin-collapsible {
-    overflow: hidden;
-    max-height: 240px;
-    transition: max-height 0.22s ease, opacity 0.18s ease, margin 0.18s ease;
-}
-
-.ta-skin-bar.ta-skin-collapsed .ta-skin-collapsible {
-    max-height: 0;
-    opacity: 0;
-}
-
-.ta-skin-bar.ta-skin-collapsed .ta-skin-chevron {
-    transform: rotate(-90deg);
 }
 
 .ta-skin-swatches {
@@ -1002,20 +1006,6 @@
     opacity: 0.15;
     pointer-events: none;
 }
-
-/* Per-bot bar inside the Theme Manager */
-.ta-perbot-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-    margin-bottom: 4px;
-    border: 1px solid var(--ta-border);
-    border-radius: var(--ta-radius-sm);
-    background: rgba(255, 255, 255, 0.02);
-}
-
-.ta-perbot-bar .ta-perbot-modes { width: 100%; }
 
 .ta-perbot-bar-info {
     font-size: 0.82em;
