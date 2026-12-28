@@ -660,13 +660,13 @@
 }
 
 /* ============ THEME LIST ============ */
-.ta-theme-list { display: flex; flex-direction: column; gap: 2px; }
+.ta-theme-list { display: flex; flex-direction: column; gap: 0; }
 
 .ta-theme-item {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 12px;
+    padding: 2px 12px;
     border-radius: var(--ta-radius-sm);
     cursor: pointer;
     border: 1px solid transparent;
@@ -1265,8 +1265,8 @@
     #ta_popup_overlay .ta-theme-item {
         display: grid;
         grid-template-columns: 36px minmax(0, 1fr) 36px auto;
-        gap: 2px 6px;
-        padding: 6px;
+        gap: 0 6px;
+        padding: 1px 6px;
         min-width: 0;
     }
 
